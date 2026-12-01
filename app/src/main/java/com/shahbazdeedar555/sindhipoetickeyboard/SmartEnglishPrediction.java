@@ -83,137 +83,159 @@ switch (current) {
 }
 
 }
-        // NEXT WORD PREDICTIONS
+// NEXT WORD PREDICTIONS
 
-        else {
+else {
 
-            switch (current) {
+    switch (current) {
 
-                case "i":
-                    add(suggestions, "am", "have", "can");
-                    break;
+        case "i":
+            add(suggestions, "am", "have", "can");
+            break;
 
-                case "you":
-                case "we":
-                case "they":
-                    add(suggestions, "are", "have", "can");
-                    break;
+        case "you":
+        case "we":
+        case "they":
+            add(suggestions, "are", "have", "can");
+            break;
 
-                case "he":
-                case "she":
-                case "it":
-                    add(suggestions, "is", "has", "can");
-                    break;
+        case "he":
+        case "she":
+        case "it":
+            add(suggestions, "is", "has", "can");
+            break;
 
-                case "am":
-                    add(suggestions, "happy", "fine", "ready");
-                    break;
+        case "am":
+            add(suggestions, "happy", "fine", "ready");
+            break;
 
-                case "is":
-                    add(suggestions, "good", "beautiful", "ready");
-                    break;
+        case "is":
+            add(suggestions, "good", "beautiful", "ready");
+            break;
 
-                case "are":
-                    add(suggestions, "you", "we", "they");
-                    break;
+        case "are":
+            add(suggestions, "you", "we", "they");
+            break;
 
-                case "have":
-                    add(suggestions, "a", "to", "been");
-                    break;
+        case "have":
+            add(suggestions, "a", "to", "been");
+            break;
 
-                case "has":
-                    add(suggestions, "a", "been", "to");
-                    break;
+        case "has":
+            add(suggestions, "a", "been", "to");
+            break;
 
-                case "can":
-                    add(suggestions, "do", "go", "help");
-                    break;
+        case "can":
+            add(suggestions, "do", "go", "help");
+            break;
 
-                case "will":
-                    add(suggestions, "be", "go", "do");
-                    break;
+        case "will":
+            add(suggestions, "be", "go", "do");
+            break;
 
-                case "do":
-                    add(suggestions, "you", "not", "it");
-                    break;
+        case "do":
+            add(suggestions, "you", "not", "it");
+            break;
 
-                case "the":
-                    add(suggestions, "book", "boy", "girl");
-                    break;
+        case "the":
+            add(suggestions, "book", "boy", "girl");
+            break;
 
-                case "my":
-                    add(suggestions, "name", "book", "friend");
-                    break;
+        case "my":
+            add(suggestions, "name", "book", "friend");
+            break;
 
-                case "good":
-                    add(suggestions, "morning", "boy", "girl");
-                    break;
+        case "good":
+            add(suggestions, "morning", "boy", "girl");
+            break;
 
-                case "i'm":
-                    add(suggestions, "happy", "fine", "ready");
-                    break;
+        // AM / HAVE / WILL CONTRACTIONS
 
-                case "you're":
-                    add(suggestions, "right", "good", "welcome");
-                    break;
+        case "i'm":
+            add(suggestions, "happy", "fine", "ready");
+            break;
 
-                case "we're":
-                case "they're":
-                    add(suggestions, "ready", "happy", "going");
-                    break;
+        case "i've":
+        case "we've":
+        case "they've":
+        case "you've":
+            add(suggestions, "been", "got", "seen");
+            break;
 
-                case "he's":
-                case "she's":
-                case "it's":
-                    add(suggestions, "good", "nice", "beautiful");
-                    break;
+        case "i'll":
+        case "you'll":
+        case "we'll":
+        case "they'll":
+        case "he'll":
+        case "she'll":
+        case "it'll":
+            add(suggestions, "be", "go", "help");
+            break;
 
-                case "isn't":
-                    add(suggestions, "it", "that", "he");
-                    break;
+        case "i'd":
+            add(suggestions, "like", "love", "rather");
+            break;
 
-                case "aren't":
-                    add(suggestions, "you", "they", "we");
-                    break;
+        case "you'd":
+        case "he'd":
+        case "she'd":
+        case "we'd":
+        case "they'd":
+            add(suggestions, "better", "like", "have");
+            break;
 
-                case "don't":
-                    add(suggestions, "know", "worry", "go");
-                    break;
+        // IS / ARE CONTRACTIONS
 
-                case "doesn't":
-                    add(suggestions, "know", "work", "matter");
-                    break;
+        case "you're":
+            add(suggestions, "right", "good", "welcome");
+            break;
 
-                case "didn't":
-                    add(suggestions, "know", "go", "see");
-                    break;
+        case "we're":
+        case "they're":
+            add(suggestions, "ready", "happy", "going");
+            break;
 
-                case "can't":
-                    add(suggestions, "do", "go", "help");
-                    break;
+        case "he's":
+        case "she's":
+        case "it's":
+            add(suggestions, "good", "nice", "beautiful");
+            break;
 
-                case "won't":
-                    add(suggestions, "go", "come", "do");
-                    break;
+        // NEGATIVE CONTRACTIONS
 
-                case "i've":
-                case "we've":
-                case "they've":
-                    add(suggestions, "been", "got", "seen");
-                    break;
+        case "isn't":
+            add(suggestions, "it", "that", "he");
+            break;
 
-                case "i'll":
-                case "you'll":
-                case "we'll":
-                case "they'll":
-                    add(suggestions, "be", "go", "help");
-                    break;
+        case "aren't":
+            add(suggestions, "you", "they", "we");
+            break;
 
-                default:
-                    break;
-            }
-        }
+        case "don't":
+            add(suggestions, "know", "worry", "go");
+            break;
 
+        case "doesn't":
+            add(suggestions, "know", "work", "matter");
+            break;
+
+        case "didn't":
+            add(suggestions, "know", "go", "see");
+            break;
+
+        case "can't":
+            add(suggestions, "do", "go", "help");
+            break;
+
+        case "won't":
+            add(suggestions, "go", "come", "do");
+            break;
+
+        default:
+            break;
+    }
+}
+        
         return suggestions;
     }
 
