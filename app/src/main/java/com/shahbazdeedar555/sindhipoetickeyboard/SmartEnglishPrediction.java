@@ -38,205 +38,437 @@ public final class SmartEnglishPrediction {
                     .toLowerCase(Locale.ROOT);
         }
 
-        // SUBJECT PREDICTIONS
+        // SUBJECT AND WORD PREDICTIONS
 
         if (!hasTrailingSpace) {
 
-            
-switch (current) {
+            switch (current) {
 
-    case "i":
-        add(suggestions, "I'm", "I've", "I'll");
-        break;
+                case "i":
+                    add(suggestions, "I'm", "I've", "I'll");
+                    break;
 
-    case "you":
-        add(suggestions, "you're", "you've", "you'll");
-        break;
+                case "you":
+                    add(suggestions, "you're", "you've", "you'll");
+                    break;
 
-    case "we":
-        add(suggestions, "we're", "we've", "we'll");
-        break;
+                case "we":
+                    add(suggestions, "we're", "we've", "we'll");
+                    break;
 
-    case "they":
-        add(suggestions, "they're", "they've", "they'll");
-        break;
+                case "they":
+                    add(suggestions, "they're", "they've", "they'll");
+                    break;
 
-    case "he":
-        add(suggestions, "he's", "he'll", "he'd");
-        break;
+                case "he":
+                    add(suggestions, "he's", "he'll", "he'd");
+                    break;
 
-    case "she":
-        add(suggestions, "she's", "she'll", "she'd");
-        break;
+                case "she":
+                    add(suggestions, "she's", "she'll", "she'd");
+                    break;
 
-    case "it":
-        add(suggestions, "it's", "it'll", "it is");
-        break;
+                case "it":
+                    add(suggestions, "it's", "it'll", "it is");
+                    break;
 
-    default:
-        addContractionSuggestions(suggestions, current);
+                default:
+                    addContractionSuggestions(suggestions, current);
 
-        if (suggestions.isEmpty()) {
-            addWordCompletions(suggestions, current);
+                    if (suggestions.isEmpty()) {
+                        addWordCompletions(suggestions, current);
+                    }
+                    break;
+            }
+
         }
-        break;
-}
 
-}
-// NEXT WORD PREDICTIONS
+        // NEXT WORD PREDICTIONS
 
-else {
+        else {
 
-    switch (current) {
+            // OBJECT PRONOUN PREDICTION
 
-        case "i":
-            add(suggestions, "am", "have", "can");
-            break;
+            if (isObjectTakingVerb(current)) {
 
-        case "you":
-        case "we":
-        case "they":
-            add(suggestions, "are", "have", "can");
-            break;
+                addObjectPronounSuggestions(suggestions);
 
-        case "he":
-        case "she":
-        case "it":
-            add(suggestions, "is", "has", "can");
-            break;
+            }
 
-        case "am":
-            add(suggestions, "happy", "fine", "ready");
-            break;
+            // OBJECT PRONOUNS AFTER PREPOSITIONS
 
-        case "is":
-            add(suggestions, "good", "beautiful", "ready");
-            break;
+            else if (isObjectPreposition(current)) {
 
-        case "are":
-            add(suggestions, "you", "we", "they");
-            break;
+                addObjectPronounSuggestions(suggestions);
 
-        case "have":
-            add(suggestions, "a", "to", "been");
-            break;
+            }
 
-        case "has":
-            add(suggestions, "a", "been", "to");
-            break;
+            else {
 
-        case "can":
-            add(suggestions, "do", "go", "help");
-            break;
+                switch (current) {
 
-        case "will":
-            add(suggestions, "be", "go", "do");
-            break;
+                    case "i":
+                        add(suggestions, "am", "have", "can");
+                        break;
 
-        case "do":
-            add(suggestions, "you", "not", "it");
-            break;
+                    case "you":
+                    case "we":
+                    case "they":
+                        add(suggestions, "are", "have", "can");
+                        break;
 
-        case "the":
-            add(suggestions, "book", "boy", "girl");
-            break;
+                    case "he":
+                    case "she":
+                    case "it":
+                        add(suggestions, "is", "has", "can");
+                        break;
 
-        case "my":
-            add(suggestions, "name", "book", "friend");
-            break;
+                    case "am":
+                        add(suggestions, "happy", "fine", "ready");
+                        break;
 
-        case "good":
-            add(suggestions, "morning", "boy", "girl");
-            break;
+                    case "is":
+                        add(suggestions, "good", "beautiful", "ready");
+                        break;
 
-        // AM / HAVE / WILL CONTRACTIONS
+                    case "are":
+                        add(suggestions, "you", "we", "they");
+                        break;
 
-        case "i'm":
-            add(suggestions, "happy", "fine", "ready");
-            break;
+                    case "have":
+                        add(suggestions, "a", "to", "been");
+                        break;
 
-        case "i've":
-        case "we've":
-        case "they've":
-        case "you've":
-            add(suggestions, "been", "got", "seen");
-            break;
+                    case "has":
+                        add(suggestions, "a", "been", "to");
+                        break;
 
-        case "i'll":
-        case "you'll":
-        case "we'll":
-        case "they'll":
-        case "he'll":
-        case "she'll":
-        case "it'll":
-            add(suggestions, "be", "go", "help");
-            break;
+                    case "can":
+                        add(suggestions, "do", "go", "help");
+                        break;
 
-        case "i'd":
-            add(suggestions, "like", "love", "rather");
-            break;
+                    case "will":
+                        add(suggestions, "be", "go", "do");
+                        break;
 
-        case "you'd":
-        case "he'd":
-        case "she'd":
-        case "we'd":
-        case "they'd":
-            add(suggestions, "better", "like", "have");
-            break;
+                    case "do":
+                        add(suggestions, "you", "not", "it");
+                        break;
 
-        // IS / ARE CONTRACTIONS
+                    case "the":
+                        add(suggestions, "book", "boy", "girl");
+                        break;
 
-        case "you're":
-            add(suggestions, "right", "good", "welcome");
-            break;
+                    case "my":
+                        add(suggestions, "name", "book", "friend");
+                        break;
 
-        case "we're":
-        case "they're":
-            add(suggestions, "ready", "happy", "going");
-            break;
+                    case "good":
+                        add(suggestions, "morning", "boy", "girl");
+                        break;
 
-        case "he's":
-        case "she's":
-        case "it's":
-            add(suggestions, "good", "nice", "beautiful");
-            break;
+                    // AM / HAVE / WILL CONTRACTIONS
 
-        // NEGATIVE CONTRACTIONS
+                    case "i'm":
+                        add(suggestions, "happy", "fine", "ready");
+                        break;
 
-        case "isn't":
-            add(suggestions, "it", "that", "he");
-            break;
+                    case "i've":
+                    case "we've":
+                    case "they've":
+                    case "you've":
+                        add(suggestions, "been", "got", "seen");
+                        break;
 
-        case "aren't":
-            add(suggestions, "you", "they", "we");
-            break;
+                    case "i'll":
+                    case "you'll":
+                    case "we'll":
+                    case "they'll":
+                    case "he'll":
+                    case "she'll":
+                    case "it'll":
+                        add(suggestions, "be", "go", "help");
+                        break;
 
-        case "don't":
-            add(suggestions, "know", "worry", "go");
-            break;
+                    case "i'd":
+                        add(suggestions, "like", "love", "rather");
+                        break;
 
-        case "doesn't":
-            add(suggestions, "know", "work", "matter");
-            break;
+                    case "you'd":
+                    case "he'd":
+                    case "she'd":
+                    case "we'd":
+                    case "they'd":
+                        add(suggestions, "better", "like", "have");
+                        break;
 
-        case "didn't":
-            add(suggestions, "know", "go", "see");
-            break;
+                    // IS / ARE CONTRACTIONS
 
-        case "can't":
-            add(suggestions, "do", "go", "help");
-            break;
+                    case "you're":
+                        add(suggestions, "right", "good", "welcome");
+                        break;
 
-        case "won't":
-            add(suggestions, "go", "come", "do");
-            break;
+                    case "we're":
+                    case "they're":
+                        add(suggestions, "ready", "happy", "going");
+                        break;
 
-        default:
-            break;
-    }
-}
-        
+                    case "he's":
+                    case "she's":
+                    case "it's":
+                        add(suggestions, "good", "nice", "beautiful");
+                        break;
+
+                    // NEGATIVE CONTRACTIONS
+
+                    case "isn't":
+                        add(suggestions, "it", "that", "he");
+                        break;
+
+                    case "aren't":
+                        add(suggestions, "you", "they", "we");
+                        break;
+
+                    case "don't":
+                        add(suggestions, "know", "worry", "go");
+                        break;
+
+                    case "doesn't":
+                        add(suggestions, "know", "work", "matter");
+                        break;
+
+                    case "didn't":
+                        add(suggestions, "know", "go", "see");
+                        break;
+
+                    case "can't":
+                        add(suggestions, "do", "go", "help");
+                        break;
+
+                    case "won't":
+                        add(suggestions, "go", "come", "do");
+                        break;
+
+                    default:
+                        break;
+                }
+            }
+        }
+
         return suggestions;
+    }
+
+    // =====================================
+    // OBJECT-TAKING VERBS
+    // =====================================
+
+    private static boolean isObjectTakingVerb(String word) {
+
+        switch (word) {
+
+            case "like":
+            case "likes":
+            case "liked":
+
+            case "love":
+            case "loves":
+            case "loved":
+
+            case "hate":
+            case "hates":
+            case "hated":
+
+            case "help":
+            case "helps":
+            case "helped":
+
+            case "know":
+            case "knows":
+            case "knew":
+
+            case "see":
+            case "sees":
+            case "saw":
+
+            case "want":
+            case "wants":
+            case "wanted":
+
+            case "need":
+            case "needs":
+            case "needed":
+
+            case "call":
+            case "calls":
+            case "called":
+
+            case "ask":
+            case "asks":
+            case "asked":
+
+            case "tell":
+            case "tells":
+            case "told":
+
+            case "meet":
+            case "meets":
+            case "met":
+
+            case "thank":
+            case "thanks":
+            case "thanked":
+
+            case "understand":
+            case "understands":
+            case "understood":
+
+            case "hear":
+            case "hears":
+            case "heard":
+
+            case "watch":
+            case "watches":
+            case "watched":
+
+            case "find":
+            case "finds":
+            case "found":
+
+            case "teach":
+            case "teaches":
+            case "taught":
+
+            case "give":
+            case "gives":
+            case "gave":
+            case "given":
+
+            case "show":
+            case "shows":
+            case "showed":
+
+            case "invite":
+            case "invites":
+            case "invited":
+
+            case "respect":
+            case "respects":
+            case "respected":
+
+            case "trust":
+            case "trusts":
+            case "trusted":
+
+            case "miss":
+            case "misses":
+            case "missed":
+
+            case "remember":
+            case "remembers":
+            case "remembered":
+
+            case "forgive":
+            case "forgives":
+            case "forgave":
+            case "forgiven":
+
+            case "support":
+            case "supports":
+            case "supported":
+
+            case "follow":
+            case "follows":
+            case "followed":
+
+            case "choose":
+            case "chooses":
+            case "chose":
+            case "chosen":
+
+            case "believe":
+            case "believes":
+            case "believed":
+
+            case "enjoy":
+            case "enjoys":
+            case "enjoyed":
+
+            case "admire":
+            case "admires":
+            case "admired":
+
+            case "prefer":
+            case "prefers":
+            case "preferred":
+
+            case "visit":
+            case "visits":
+            case "visited":
+
+                return true;
+
+            default:
+                return false;
+        }
+    }
+
+    // =====================================
+    // OBJECT PRONOUNS AFTER PREPOSITIONS
+    // =====================================
+
+    private static boolean isObjectPreposition(String word) {
+
+        switch (word) {
+
+            case "to":
+            case "for":
+            case "with":
+            case "from":
+            case "about":
+            case "between":
+            case "beside":
+            case "behind":
+            case "near":
+            case "without":
+            case "among":
+            case "against":
+            case "at":
+            case "of":
+            case "on":
+            case "by":
+            case "before":
+            case "after":
+            case "through":
+            case "around":
+            case "toward":
+            case "inside":
+            case "outside":
+
+                return true;
+
+            default:
+                return false;
+        }
+    }
+
+    // =====================================
+    // OBJECT PRONOUN SUGGESTIONS
+    // =====================================
+
+    private static void addObjectPronounSuggestions(
+            List<String> suggestions) {
+
+        add(
+                suggestions,
+                "you",
+                "him",
+                "her"
+        );
+
+        // The existing suggestion bar displays
+        // a maximum of three suggestions.
+        // Other object pronouns are:
+        // me, it, us, them.
     }
 
     // =====================================
@@ -316,6 +548,7 @@ else {
             String value) {
 
         for (String item : list) {
+
             if (item.equalsIgnoreCase(value)) {
                 return true;
             }
@@ -474,15 +707,11 @@ else {
                 continue;
             }
 
-            // Ignore words with very different lengths
-
             if (Math.abs(word.length() - typedWord.length()) > 2) {
                 continue;
             }
 
             int distance = editDistance(typedWord, word);
-
-            // Accept only close spelling matches
 
             if (distance <= 2) {
 
