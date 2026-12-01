@@ -42,70 +42,47 @@ public final class SmartEnglishPrediction {
 
         if (!hasTrailingSpace) {
 
-            switch (current) {
+            
+switch (current) {
 
-                case "i":
-                    add(suggestions, "I am", "I have", "I can");
-                    break;
+    case "i":
+        add(suggestions, "I'm", "I've", "I'll");
+        break;
 
-                case "you":
-                    add(suggestions, "you are", "you have", "you can");
-                    break;
+    case "you":
+        add(suggestions, "you're", "you've", "you'll");
+        break;
 
-                case "we":
-                    add(suggestions, "we are", "we have", "we can");
-                    break;
+    case "we":
+        add(suggestions, "we're", "we've", "we'll");
+        break;
 
-                case "they":
-                    add(suggestions, "they are", "they have", "they can");
-                    break;
+    case "they":
+        add(suggestions, "they're", "they've", "they'll");
+        break;
 
-                case "he":
-                    add(suggestions, "he is", "he has", "he can");
-                    break;
+    case "he":
+        add(suggestions, "he's", "he'll", "he'd");
+        break;
 
-                case "she":
-                    add(suggestions, "she is", "she has", "she can");
-                    break;
+    case "she":
+        add(suggestions, "she's", "she'll", "she'd");
+        break;
 
-                case "it":
-                    add(suggestions, "it is", "it has", "it can");
-                    break;
+    case "it":
+        add(suggestions, "it's", "it'll", "it is");
+        break;
 
-                default:
+    default:
+        addContractionSuggestions(suggestions, current);
 
-                    addContractionSuggestions(suggestions, current);
-
-                    if (suggestions.isEmpty()) {
-
-                        if (previous.equals("i")
-                                && current.startsWith("a")) {
-                            add(suggestions, "am");
-                        }
-
-                        else if ((previous.equals("you")
-                                || previous.equals("we")
-                                || previous.equals("they"))
-                                && current.startsWith("a")) {
-                            add(suggestions, "are");
-                        }
-
-                        else if ((previous.equals("he")
-                                || previous.equals("she")
-                                || previous.equals("it"))
-                                && current.startsWith("i")) {
-                            add(suggestions, "is");
-                        }
-                    }
-
-                    if (suggestions.isEmpty()) {
-                        addWordCompletions(suggestions, current);
-                    }
-
-                    break;
-            }
+        if (suggestions.isEmpty()) {
+            addWordCompletions(suggestions, current);
         }
+        break;
+}
 
+}
         // NEXT WORD PREDICTIONS
 
         else {
