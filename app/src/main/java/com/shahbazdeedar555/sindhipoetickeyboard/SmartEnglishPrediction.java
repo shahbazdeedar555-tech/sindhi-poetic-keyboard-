@@ -821,4 +821,61 @@ public final class SmartEnglishPrediction {
 
         return results;
     }
+
+    
+private static final String[] COMMON_WORDS = {
+
+    // 1. Pronouns (20)
+    "i", "you", "he", "she", "it", "we", "they",
+    "me", "him", "her", "us", "them", "my", "your",
+    "his", "our", "their", "this", "that", "these",
+
+    // 2. Conversation words (20)
+    "a", "an", "the", "and", "but", "or", "if",
+    "because", "so", "not", "yes", "no", "please",
+    "thanks", "sorry", "okay", "what", "who", "where", "when",
+
+    // 3. Helping and modal verbs (20)
+    "am", "is", "are", "was", "were", "be", "been",
+    "being", "have", "has", "had", "do", "does", "did",
+    "can", "could", "will", "would", "should", "must",
+
+    // 4. Everyday action verbs (20)
+    "go", "come", "get", "give", "take", "make", "put",
+    "keep", "bring", "send", "leave", "stay", "move",
+    "walk", "run", "sit", "stand", "wait", "stop", "start",
+
+    // 5. Communication and learning (20)
+    "say", "tell", "speak", "talk", "ask", "answer",
+    "know", "think", "understand", "learn", "teach",
+    "read", "write", "listen", "hear", "see", "look",
+    "watch", "show", "explain",
+
+    // 6. Daily activities (20)
+    "eat", "drink", "cook", "buy", "sell", "pay", "use",
+    "open", "close", "help", "work", "play", "study",
+    "try", "find", "need", "want", "like", "love", "feel",
+
+    // 7. Common adjectives (20)
+    "good", "bad", "big", "small", "new", "old", "young",
+    "beautiful", "happy", "sad", "angry", "tired", "busy",
+    "free", "easy", "hard", "fast", "slow", "important", "ready",
+
+    // 8. Time and places (20)
+    "time", "day", "night", "morning", "evening", "today",
+    "tomorrow", "yesterday", "now", "then", "here", "there",
+    "home", "school", "office", "house", "room", "place",
+    "people", "family",
+
+    // 9. Common nouns (20)
+    "man", "woman", "child", "friend", "teacher", "student",
+    "person", "name", "phone", "money", "food", "water",
+    "tea", "bread", "book", "pen", "car", "bus", "door", "way",
+
+    // 10. Useful conversational words (20)
+    "always", "never", "sometimes", "often", "very", "really",
+    "just", "only", "also", "again", "already", "maybe",
+    "almost", "more", "most", "much", "many", "some", "any", "all"
+};
+
 }
